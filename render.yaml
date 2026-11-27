@@ -2,7 +2,7 @@ services:
   - type: web
     name: careerbridge
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app --workers 2 --bind 0.0.0.0:$PORT
     healthCheckPath: /healthz
@@ -14,7 +14,7 @@ services:
       - key: ADMIN_EMAIL
         value: admin@yourdomain.com
       - key: ADMIN_PASSWORD
-        sync: false            # you type this in the Render dashboard
+        sync: false            # type this in the Render dashboard
       - key: SEED_DEMO_DATA
         value: "0"
       - key: SUPABASE_URL
@@ -23,9 +23,3 @@ services:
         value: sb_publishable_jT93mUrLmPsc-PgGj-uHuA_sBW1KTRJ
       - key: DATABASE_URL
         sync: false            # Supabase "Transaction pooler" string, typed in the Render dashboard
-      - key: UPLOAD_DIR
-        value: /var/data/resumes
-    disk:                      # resumes are still stored on disk, so keep this
-      name: careerbridge-data
-      mountPath: /var/data
-      sizeGB: 1

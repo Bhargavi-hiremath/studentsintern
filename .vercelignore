@@ -1,0 +1,6 @@
+tests/
+docs/
+scripts/
+supabase_schema.sql
+*.md
+.env

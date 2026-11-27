@@ -22,8 +22,8 @@ CREATE TABLE IF NOT EXISTS student_profiles (
     graduation_year  INTEGER,
     skills           TEXT NOT NULL DEFAULT '',
     bio              TEXT NOT NULL DEFAULT '',
-    resume_filename  TEXT,
-    resume_original  TEXT
+    resume_original  TEXT,
+    resume_data      BYTEA
 );
 
 CREATE TABLE IF NOT EXISTS companies (
@@ -94,6 +94,8 @@ CREATE INDEX IF NOT EXISTS idx_apps_job         ON applications(job_id);
 CREATE INDEX IF NOT EXISTS idx_apps_student     ON applications(student_id);
 
 CREATE INDEX IF NOT EXISTS idx_notif_user       ON notifications(user_id, is_read);
+
+ALTER TABLE student_profiles ADD COLUMN IF NOT EXISTS resume_data BYTEA;
 
 -- Security hardening
 ALTER TABLE users ENABLE ROW LEVEL SECURITY;
