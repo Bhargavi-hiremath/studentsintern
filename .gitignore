@@ -1,10 +1,12 @@
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
 .env
+.vercel/
 careerbridge.db
+*.db
 instance/secret_key
 uploads/resumes/*.pdf
 .DS_Store
-*.db
+.pytest_cache/

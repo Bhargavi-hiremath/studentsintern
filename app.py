@@ -25,8 +25,19 @@ import supabase_client
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
-UPLOAD_DIR = os.environ.get("UPLOAD_DIR", os.path.join(BASE_DIR, "uploads", "resumes"))
+DEFAULT_UPLOAD_DIR = (os.path.join("/tmp", "careerbridge-resumes")
+                      if os.environ.get("VERCEL") else os.path.join(BASE_DIR, "uploads", "resumes"))
+UPLOAD_DIR = os.environ.get("UPLOAD_DIR", DEFAULT_UPLOAD_DIR)
 PRODUCTION = os.environ.get("PRODUCTION", "0") == "1"
+# Serverless/production deployments must use stable secrets and a persistent database.
+# SQLite files and generated secret keys are not durable across Vercel function instances.
+if PRODUCTION:
+    missing_runtime = [key for key in ("SECRET_KEY", "DATABASE_URL", "ADMIN_PASSWORD")
+                       if not os.environ.get(key, "").strip()]
+    if missing_runtime:
+        raise RuntimeError("Missing required production environment variable(s): "
+                           + ", ".join(missing_runtime)
+                           + ". Configure them in your hosting dashboard before deployment.")
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 PER_PAGE = 9
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -63,7 +74,7 @@ def load_secret_key():
             return fh.read().strip()
 
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder=os.path.join(BASE_DIR, "public", "static"), static_url_path="/static")
 app.config.update(
     SECRET_KEY=load_secret_key(),
     MAX_CONTENT_LENGTH=MAX_UPLOAD_BYTES,
