@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+careerbridge.db
+instance/secret_key
+uploads/resumes/*.pdf
+.DS_Store
+*.db
