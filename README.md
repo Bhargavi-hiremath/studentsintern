@@ -61,7 +61,8 @@ The 11 sample jobs belong to fictional companies and are **not real vacancies**.
 | `SUPABASE_PUBLISHABLE_KEY` | your publishable key |
 
 3. Open `https://<your-app>.vercel.app/healthz`. `ok` means the database is connected. `error` plus a list means a setting is missing or wrong, and the list names it.
-4. Still failing? Vercel > your project > **Logs**. The real error is printed there, never on the public page.
+4. **How to tell whether the new code is live.** Vercel's own page ("This page is unavailable", `500 FUNCTION_INVOCATION_FAILED`) means the new code is *not* what is running. The new code never shows that page: it shows its own plain message, and `/healthz` gives the reason. If you still see Vercel's page, check that (a) GitHub shows `app.py`, `webapp.py` and `public/` at the **top level** of the repository (not inside a `CareerBridge` subfolder; if they are nested, set Vercel > Settings > General > **Root Directory** to that folder) and (b) the latest deployment in Vercel has your newest commit and finished as Ready.
+5. Still failing? Vercel > your project > **Logs**. The real error is printed there, never on the public page.
 
 The `.env` file is git-ignored on purpose, so Vercel does not see it. The values must be entered in the Vercel dashboard.
 
@@ -70,7 +71,7 @@ The `.env` file is git-ignored on purpose, so Vercel does not see it. The values
 ```bash
 python -m unittest discover -s tests -v
 ```
-33 tests cover registration, login, throttling, CSRF, role access, search/filters, profile and resume upload, apply, save, withdraw, employer posting/status updates, cross-employer isolation, admin actions, XSS escaping, deadline expiry, the PostgreSQL translation layer, the Supabase diagnostic, serverless-safe startup and the logo/favicon assets.
+36 tests cover registration, login, throttling, CSRF, role access, search/filters, profile and resume upload, apply, save, withdraw, employer posting/status updates, cross-employer isolation, admin actions, XSS escaping, deadline expiry, the PostgreSQL translation layer, the Supabase diagnostic, serverless-safe startup and the logo/favicon assets.
 
 ## Features
 
@@ -116,7 +117,8 @@ See `docs/ANALYSIS.md` for requirements, risks and roadmap.
 
 ```
 CareerBridge/
-  app.py  database.py  config.py  supabase_client.py  supabase_schema.sql
+  app.py (entry, never crashes)  webapp.py (the application)  database.py  env_loader.py
+  supabase_client.py  supabase_schema.sql
   requirements.txt  Procfile  render.yaml  .env.example  README.md
   scripts/check_supabase.py
   public/static/  (css, js, logo, favicon)

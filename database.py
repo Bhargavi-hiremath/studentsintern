@@ -9,7 +9,7 @@ import sqlite3
 import sys
 from datetime import datetime, timedelta, timezone
 
-import config  # noqa: F401  (loads .env before anything reads the environment)
+import env_loader  # noqa: F401  (loads .env before anything reads the environment)
 
 from werkzeug.security import generate_password_hash
 
